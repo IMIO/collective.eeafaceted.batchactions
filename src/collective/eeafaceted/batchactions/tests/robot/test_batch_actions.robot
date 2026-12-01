@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  Batch actions under the faceted table: buttons, selection alert, overlay forms, page forms.
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  batchactions.robot
 Test Setup  Set up the site
 Test Teardown  Close all browsers
@@ -109,7 +109,6 @@ The add/remove action choice shows the relevant value fields
 The add/remove form description is plain English
     [Documentation]  Known issue on Plone 4 (MIGRATION.md): the en msgstr of both warnings are empty,
     ...              the description ends with the raw msgids.
-    [Tags]  plone4-bug
     Create a faceted table folder  ${MARKER}  Alpha  Bravo
     Open the folder
     Click the batch action  testing-aruo-batch-action
