@@ -9,6 +9,8 @@ Changelog
   (the page the action was triggered from) like `handleApply`, and to `HTTP_REFERER`
   if not available.  When the form is not opened in an overlay, `HTTP_REFERER` is the
   form itself, so `Cancel` displayed the form again without selected elements.
+  `handleApply` and `handleCancel` only redirect to an URL of the portal
+  (`portal_url.isURLInPortal`), to the context otherwise, see `BaseBatchActionForm._redirect_url`.
   [gbastien]
 
 

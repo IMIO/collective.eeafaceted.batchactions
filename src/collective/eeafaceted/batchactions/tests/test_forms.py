@@ -59,10 +59,15 @@ class TestActions(BaseTestCase):
         self.assertEqual(
             [api.content.get_state(self.doc1), api.content.get_state(self.doc2)],
             ['private', 'private'])
+        # only an URL of the portal is used to redirect, the context otherwise
+        self.request.form['form.widgets.referer'] = 'https://evil.example'
         form.handleApply(form, None)
         self.assertEqual(
             [api.content.get_state(self.doc1), api.content.get_state(self.doc2)],
             ['published', 'published'])
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.eea_folder.absolute_url())
 
     def test_transition_action_cancel(self):
         """When cancelled, nothing is done and user is redirected to referer."""
@@ -80,7 +85,19 @@ class TestActions(BaseTestCase):
         # the referer of the form is used when available, when the form is not
         # opened in an overlay, HTTP_REFERER is the form itself
         self.request['HTTP_REFERER'] = form.request.getURL()
-        self.request.form['form.widgets.referer'] = self.eea_folder.absolute_url()
+        # the faceted criteria are kept
+        referer = self.eea_folder.absolute_url() + '#c1=1&b_start=0'
+        self.request.form['form.widgets.referer'] = referer
+        form.handleCancel(form, None)
+        self.assertEqual(self.request.RESPONSE.getHeader('location'), referer)
+        # only an URL of the portal is used, HTTP_REFERER then the context otherwise
+        self.request.form['form.widgets.referer'] = 'https://evil.example'
+        self.request['HTTP_REFERER'] = self.portal.absolute_url()
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.portal.absolute_url())
+        self.request['HTTP_REFERER'] = 'https://evil.example/page'
         form.handleCancel(form, None)
         self.assertEqual(
             self.request.RESPONSE.getHeader('location'),
