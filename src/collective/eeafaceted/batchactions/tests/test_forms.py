@@ -77,6 +77,14 @@ class TestActions(BaseTestCase):
         self.assertEqual(
             self.request.RESPONSE.getHeader('location'),
             self.request['HTTP_REFERER'])
+        # the referer of the form is used when available, when the form is not
+        # opened in an overlay, HTTP_REFERER is the form itself
+        self.request['HTTP_REFERER'] = form.request.getURL()
+        self.request.form['form.widgets.referer'] = self.eea_folder.absolute_url()
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.eea_folder.absolute_url())
 
     def test_transition_action_uids_can_be_defined_on_request_or_form(self):
         """'uids' used by the form are retrieved no matter it is defined on

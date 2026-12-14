@@ -175,7 +175,10 @@ class BaseBatchActionForm(Form):
 
     @button.buttonAndHandler(PMF(u'Cancel'), name='cancel')
     def handleCancel(self, action):
-        self.request.response.redirect(self.request.get('HTTP_REFERER'))
+        # go back to the page the action was triggered from, like handleApply,
+        # when the form is not opened in an overlay, HTTP_REFERER is the form itself
+        referer = self.request.form.get('form.widgets.referer') or self.request.get('HTTP_REFERER')
+        self.request.response.redirect(safe_encode(referer))
 
 
 class TransitionBatchActionForm(BaseBatchActionForm):
