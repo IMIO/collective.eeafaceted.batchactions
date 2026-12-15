@@ -102,6 +102,21 @@ class TestActions(BaseTestCase):
         self.assertEqual(
             self.request.RESPONSE.getHeader('location'),
             self.eea_folder.absolute_url())
+        # a relative URL is resolved against the URL of the form, like the browser does,
+        # before checking it is in the portal
+        form_url = self.eea_folder.absolute_url() + '/transition-batch-action'
+        self.request['URL'] = form_url
+        self.assertEqual(form.request.getURL(), form_url)
+        self.request.form['form.widgets.referer'] = '../../outside'
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.eea_folder.absolute_url())
+        self.request.form['form.widgets.referer'] = '../doc1'
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.portal.absolute_url() + '/doc1')
 
     def test_transition_action_uids_can_be_defined_on_request_or_form(self):
         """'uids' used by the form are retrieved no matter it is defined on

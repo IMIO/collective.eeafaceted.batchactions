@@ -22,6 +22,7 @@ from plone.formwidget.masterselect import MasterSelectField
 from plone.supermodel import model
 from Products.CMFPlone import PloneMessageFactory as PMF
 from Products.CMFPlone.utils import safe_unicode
+from six.moves.urllib.parse import urljoin
 from z3c.form import button
 from z3c.form.browser.checkbox import CheckBoxFieldWidget
 from z3c.form.field import Fields
@@ -144,7 +145,12 @@ class BaseBatchActionForm(Form):
         portal_url = api.portal.get_tool('portal_url')
         for url in (self.request.form.get('form.widgets.referer'), self.request.get('HTTP_REFERER')):
             # isURLInPortal is True for an empty URL
-            if url and portal_url.isURLInPortal(url):
+            if not url:
+                continue
+            # resolve a relative URL against the URL of the form like the browser does,
+            # isURLInPortal considers it in the portal when no context is given
+            url = urljoin(self.request.getURL(), url)
+            if portal_url.isURLInPortal(url):
                 return safe_encode(url)
         return self.context.absolute_url()
 
