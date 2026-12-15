@@ -59,10 +59,15 @@ class TestActions(BaseTestCase):
         self.assertEqual(
             [api.content.get_state(self.doc1), api.content.get_state(self.doc2)],
             ['private', 'private'])
+        # only an URL of the portal is used to redirect, the context otherwise
+        self.request.form['form.widgets.referer'] = 'https://evil.example'
         form.handleApply(form, None)
         self.assertEqual(
             [api.content.get_state(self.doc1), api.content.get_state(self.doc2)],
             ['published', 'published'])
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.eea_folder.absolute_url())
 
     def test_transition_action_cancel(self):
         """When cancelled, nothing is done and user is redirected to referer."""
@@ -77,6 +82,41 @@ class TestActions(BaseTestCase):
         self.assertEqual(
             self.request.RESPONSE.getHeader('location'),
             self.request['HTTP_REFERER'])
+        # the referer of the form is used when available, when the form is not
+        # opened in an overlay, HTTP_REFERER is the form itself
+        self.request['HTTP_REFERER'] = form.request.getURL()
+        # the faceted criteria are kept
+        referer = self.eea_folder.absolute_url() + '#c1=1&b_start=0'
+        self.request.form['form.widgets.referer'] = referer
+        form.handleCancel(form, None)
+        self.assertEqual(self.request.RESPONSE.getHeader('location'), referer)
+        # only an URL of the portal is used, HTTP_REFERER then the context otherwise
+        self.request.form['form.widgets.referer'] = 'https://evil.example'
+        self.request['HTTP_REFERER'] = self.portal.absolute_url()
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.portal.absolute_url())
+        self.request['HTTP_REFERER'] = 'https://evil.example/page'
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.eea_folder.absolute_url())
+        # a relative URL is resolved against the URL of the form, like the browser does,
+        # before checking it is in the portal
+        form_url = self.eea_folder.absolute_url() + '/transition-batch-action'
+        self.request['URL'] = form_url
+        self.assertEqual(form.request.getURL(), form_url)
+        self.request.form['form.widgets.referer'] = '../../outside'
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.eea_folder.absolute_url())
+        self.request.form['form.widgets.referer'] = '../doc1'
+        form.handleCancel(form, None)
+        self.assertEqual(
+            self.request.RESPONSE.getHeader('location'),
+            self.portal.absolute_url() + '/doc1')
 
     def test_transition_action_uids_can_be_defined_on_request_or_form(self):
         """'uids' used by the form are retrieved no matter it is defined on

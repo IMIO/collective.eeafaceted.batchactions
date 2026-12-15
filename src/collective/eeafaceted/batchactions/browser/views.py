@@ -22,6 +22,7 @@ from plone.formwidget.masterselect import MasterSelectField
 from plone.supermodel import model
 from Products.CMFPlone import PloneMessageFactory as PMF
 from Products.CMFPlone.utils import safe_unicode
+from six.moves.urllib.parse import urljoin
 from z3c.form import button
 from z3c.form.browser.checkbox import CheckBoxFieldWidget
 from z3c.form.field import Fields
@@ -137,6 +138,22 @@ class BaseBatchActionForm(Form):
             self.actions['apply'].title = self.apply_button_title
         self._final_update()
 
+    def _redirect_url(self):
+        """The page the action was triggered from, the "referer" field or HTTP_REFERER
+           (when the form is not opened in an overlay, HTTP_REFERER is the form itself),
+           only an URL of the portal is used to avoid an open redirect, the context otherwise."""
+        portal_url = api.portal.get_tool('portal_url')
+        for url in (self.request.form.get('form.widgets.referer'), self.request.get('HTTP_REFERER')):
+            # isURLInPortal is True for an empty URL
+            if not url:
+                continue
+            # resolve a relative URL against the URL of the form like the browser does,
+            # isURLInPortal considers it in the portal when no context is given
+            url = urljoin(self.request.getURL(), url)
+            if portal_url.isURLInPortal(url):
+                return safe_encode(url)
+        return self.context.absolute_url()
+
     def __call__(self):
         self.update()
         # Don't render anything if we are doing a redirect
@@ -166,7 +183,7 @@ class BaseBatchActionForm(Form):
             applied = self._apply(**data)
             # redirect if not using an overlay
             if not self.request.form.get('ajax_load', ''):
-                self.request.response.redirect(safe_encode(self.request.form['form.widgets.referer']))
+                self.request.response.redirect(self._redirect_url())
             else:
                 # make sure we return nothing, taken into account by ajax query
                 if not applied:
@@ -175,7 +192,7 @@ class BaseBatchActionForm(Form):
 
     @button.buttonAndHandler(PMF(u'Cancel'), name='cancel')
     def handleCancel(self, action):
-        self.request.response.redirect(self.request.get('HTTP_REFERER'))
+        self.request.response.redirect(self._redirect_url())
 
 
 class TransitionBatchActionForm(BaseBatchActionForm):

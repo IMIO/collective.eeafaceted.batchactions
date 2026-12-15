@@ -5,7 +5,14 @@ Changelog
 1.17.1 (unreleased)
 -------------------
 
-- Nothing changed yet.
+- `BaseBatchActionForm.handleCancel` redirects to the `referer` of the form
+  (the page the action was triggered from) like `handleApply`, and to `HTTP_REFERER`
+  if not available.  When the form is not opened in an overlay, `HTTP_REFERER` is the
+  form itself, so `Cancel` displayed the form again without selected elements.
+  `handleApply` and `handleCancel` only redirect to an URL of the portal
+  (`portal_url.isURLInPortal`), to the context otherwise, see `BaseBatchActionForm._redirect_url`,
+  a relative URL is resolved against the URL of the form before it is checked.
+  [gbastien]
 
 
 1.17.0 (2026-04-20)
