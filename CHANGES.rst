@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.17.1 (unreleased)
+1.17.1 (2026-12-15)
 -------------------
 
 - `BaseBatchActionForm.handleCancel` redirects to the `referer` of the form
