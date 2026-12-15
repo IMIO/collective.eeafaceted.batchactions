@@ -11,7 +11,7 @@ collective_batch_actions.init_button = function () {
     select_item_name = $(this).parents("div#batch-actions").data().select_item_name;
     var uids = selectedCheckBoxes(select_item_name);
     if (!uids.length) { alert(no_selected_items); return false;}
-    var referer = document.location.href.replace('#','!').replace(/&/g,'@');
+    var referer = encodeURIComponent(document.location.href);
     var ba_form = $(this).parent()[0];
     var form_id = ba_form.id;
     if(typeof document.batch_actions === "undefined") {

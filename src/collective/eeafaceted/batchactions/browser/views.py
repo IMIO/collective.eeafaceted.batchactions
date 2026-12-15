@@ -124,7 +124,7 @@ class BaseBatchActionForm(Form):
             form['form.widgets.uids'] = uids
 
         if 'form.widgets.referer' not in form:
-            form['form.widgets.referer'] = self.request.get('referer', '').replace('@', '&').replace('!', '#')
+            form['form.widgets.referer'] = self.request.get('referer', '')
 
         self.brains = self.brains or brains_from_uids(uids)
 
