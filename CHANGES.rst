@@ -13,6 +13,10 @@ Changelog
   (`portal_url.isURLInPortal`), to the context otherwise, see `BaseBatchActionForm._redirect_url`,
   a relative URL is resolved against the URL of the form before it is checked.
   [gbastien]
+- The `referer` parameter is encoded with `encodeURIComponent` in `batch_actions.js`
+  instead of replacing `#` by `!` and `&` by `@`, that the form replaced back,
+  so a page URL containing `@@` (or `!`) was changed to `&&` (or `#`).
+  [gbastien]
 
 
 1.17.0 (2026-04-20)

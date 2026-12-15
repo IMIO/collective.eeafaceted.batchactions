@@ -118,6 +118,15 @@ class TestActions(BaseTestCase):
             self.request.RESPONSE.getHeader('location'),
             self.portal.absolute_url() + '/doc1')
 
+    def test_referer_is_kept_unchanged(self):
+        """The "referer" parameter is encoded by batch_actions.js and decoded
+           by Zope, the page URL is kept unchanged, including "@@", "!", "&" and "#"."""
+        referer = self.eea_folder.absolute_url() + '/@@faceted_view?a=1&b=!#c1=1&b_start=0'
+        self.request['referer'] = referer
+        form = self.eea_folder.restrictedTraverse('transition-batch-action')
+        form.update()
+        self.assertEqual(self.request.form['form.widgets.referer'], referer)
+
     def test_transition_action_uids_can_be_defined_on_request_or_form(self):
         """'uids' used by the form are retrieved no matter it is defined on
             self.request or self.request.form."""
