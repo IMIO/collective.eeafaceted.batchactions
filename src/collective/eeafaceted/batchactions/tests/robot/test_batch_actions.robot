@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  Batch actions under the faceted table: buttons, selection alert, overlay forms, page forms.
-...            Plone selectors are in ui_plone6.robot.
+...            Plone selectors are in ui_plone.robot.
 Resource  batchactions.robot
 Test Setup  Set up the site
 Test Teardown  Close all browsers

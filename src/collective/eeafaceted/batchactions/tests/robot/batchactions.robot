@@ -1,11 +1,11 @@
 *** Settings ***
-Documentation  collective.eeafaceted.batchactions keywords, built on the ui_plone6.robot keywords.
+Documentation  collective.eeafaceted.batchactions keywords, built on the ui_plone.robot keywords.
 ...            The folder /folder gets the faceted navigation with the faceted-table-items layout
 ...            (collective.eeafaceted.z3ctable: every row is selected on load) and, when given, a batch
 ...            actions marker interface (remote keyword "Enable faceted table" of testing.py).
 ...            Default eea criterion: portal type Page.
 ...            Selectors: eea.facetednavigation, collective.eeafaceted.z3ctable, z3c.form ids and this package.
-Resource  ui_plone6.robot
+Resource  ui_plone.robot
 
 
 *** Variables ***

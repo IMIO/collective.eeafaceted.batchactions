@@ -22,6 +22,8 @@ Changelog
   [chris-adam]
 - The old upgrade steps being removed, the profile version is now 1000.
   [chris-adam]
+- Renamed the robot UI keyword resource `ui_plone6.robot` to `ui_plone.robot`.
+  [chris-adam]
 
 
 1.17.0 (2026-04-20)
