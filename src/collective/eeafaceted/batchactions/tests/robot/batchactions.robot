@@ -77,7 +77,10 @@ Select the rows
     END
 
 Unselect every row
-    [Documentation]  The header checkbox toggles every row; rows are all selected on load
+    [Documentation]  The header checkbox toggles every row; rows are all selected on load.
+    ...              The checkboxes are in the last column: a table wider than its area is first scrolled to
+    ...              the right end (on the edge of the scrolled area, the checkbox does not get the click)
+    Execute javascript  document.querySelector('.eea-preview-items').scrollLeft = 10000
     ${checked}=  Get element count  css=#faceted_table input[name="select_item"]:checked
     Run keyword if  ${checked}  Click element  ${SELECT_ALL}
     Page should not contain element  css=#faceted_table input[name="select_item"]:checked
