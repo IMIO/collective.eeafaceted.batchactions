@@ -31,18 +31,12 @@ import transaction
 class NakedPloneLayer(PloneSandboxLayer):
 
     defaultBases = (PLONE_APP_CONTENTTYPES_FIXTURE,)
-    products = ("collective.eeafaceted.batchactions", "eea.facetednavigation")
 
     def setUpZope(self, app, configurationContext):
         """Set up Zope."""
         # Load ZCML
         self.loadZCML(package=collective.eeafaceted.batchactions, name="testing.zcml")
-        for p in self.products:
-            zope.installProduct(app, p)
-
-    def tearDownZope(self, app):
-        """Tear down Zope."""
-        pass
+        zope.installProduct(app, "eea.facetednavigation")
 
 
 NAKED_PLONE_FIXTURE = NakedPloneLayer(name="NAKED_PLONE_FIXTURE")

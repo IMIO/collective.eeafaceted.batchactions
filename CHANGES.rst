@@ -17,6 +17,9 @@ Changelog
 - The test type of the `testing` profile uses the `contenttype/folder` icon of `@@iconresolver`
   instead of `folder_icon.png`.
   [chris-adam]
+- Removed the no-op `initialize` function and its `five:registerPackage` registration, and the
+  no-op `post_install` handler with its marker file, left over from the removed Plone 4 import step.
+  [chris-adam]
 
 
 1.17.0 (2026-04-20)
