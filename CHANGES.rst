@@ -14,6 +14,9 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- The test type of the `testing` profile uses the `contenttype/folder` icon of `@@iconresolver`
+  instead of `folder_icon.png`.
+  [chris-adam]
 
 
 1.17.0 (2026-04-20)
