@@ -20,6 +20,8 @@ Changelog
 - Removed the no-op `initialize` function and its `five:registerPackage` registration, and the
   no-op `post_install` handler with its marker file, left over from the removed Plone 4 import step.
   [chris-adam]
+- The old upgrade steps being removed, the profile version is now 1000.
+  [chris-adam]
 
 
 1.17.0 (2026-04-20)
